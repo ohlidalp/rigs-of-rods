@@ -92,7 +92,7 @@ void NodeBeamUtils::DrawSpringDampTab(ActorPtr actor)
 {
     ImGui::PushItemWidth(ImGui::GetFontSize() * 31.25f); // Width includes [+/-] buttons
 
-    ImGui::TextColored(GRAY_HINT_TEXT, _LC("NodeBeamUtils", "Beams:"));
+    ImGui::TextColored(GRAY_HINT_TEXT, "%s", _LC("NodeBeamUtils", "Beams:"));
     if (ImGui::SliderFloat("Spring##Beams", &actor->ar_nb_beams_scale.first, 0.1f, 10.0f, "%.5f"))
     {
         actor->applyNodeBeamScales();
@@ -102,7 +102,7 @@ void NodeBeamUtils::DrawSpringDampTab(ActorPtr actor)
         actor->applyNodeBeamScales();
     }
     ImGui::Separator();
-    ImGui::TextColored(GRAY_HINT_TEXT, _LC("NodeBeamUtils", "Shocks:"));
+    ImGui::TextColored(GRAY_HINT_TEXT, "%s", _LC("NodeBeamUtils", "Shocks:"));
     if (ImGui::SliderFloat("Spring##Shocks", &actor->ar_nb_shocks_scale.first, 0.1f, 10.0f, "%.5f"))
     {
         actor->applyNodeBeamScales();
@@ -113,7 +113,7 @@ void NodeBeamUtils::DrawSpringDampTab(ActorPtr actor)
     }
     ImGui::Separator();
 
-    ImGui::TextColored(GRAY_HINT_TEXT, _LC("NodeBeamUtils", "Wheels:"));
+    ImGui::TextColored(GRAY_HINT_TEXT, "%s", _LC("NodeBeamUtils", "Wheels:"));
     const float WBASE_WIDTH = ImGui::GetFontSize() * 7.8125f;
     const float WSCALE_WIDTH = ImGui::GetFontSize() * 14.0625f;
     const float WLABEL_GAP = ImGui::GetFontSize() * 1.25f;
@@ -264,7 +264,7 @@ void NodeBeamUtils::DrawCreateProjectBanner(ActorPtr actor, bool& window_open)
     ImVec2 rect_max = cursor + PAD + ImVec2(ImGui::GetWindowContentRegionMax().x, ImGui::GetTextLineHeightWithSpacing());
     ImGui::GetWindowDrawList()->AddRectFilled(rect_min, rect_max, ImColor(theme.tip_panel_bg_color));
     ImGui::AlignTextToFramePadding();
-    ImGui::Text(_LC("NodeBeamUtils", "This mod is read only (ZIP archive)"));
+    ImGui::Text("%s", _LC("NodeBeamUtils", "This mod is read only (ZIP archive)"));
     ImGui::SameLine();
     if (ImGui::Button(_LC("NodeBeamUtils", "Create writable project (if not existing)")))
     {
@@ -296,7 +296,7 @@ void NodeBeamUtils::DrawMenubar(ActorPtr actor)
 {
     if (ImGui::BeginMenuBar())
     {
-        ImGui::TextDisabled(_LC("NodeBeamUtils", "Project:"));
+        ImGui::TextDisabled("%s", _LC("NodeBeamUtils", "Project:"));
         ImGui::SameLine();
         ImGui::Text("%s", actor->getUsedActorEntry()->dname.c_str());
         ImGui::SameLine();
@@ -315,7 +315,7 @@ void NodeBeamUtils::DrawMenubar(ActorPtr actor)
 void NodeBeamUtils::DrawMassTab(ActorPtr actor)
 {
     ImGui::PushID("drymass"); // To disambiguate the 'reset' buttons.
-    ImGui::TextDisabled(_LC("NodeBeamUtils", "User-defined values:"));
+    ImGui::TextDisabled("%s", _LC("NodeBeamUtils", "User-defined values:"));
     if (ImGui::SliderFloat(_LC("NodeBeamUtils", "Dry mass"), &actor->ar_dry_mass,
         actor->ar_original_dry_mass * 0.4f, actor->ar_original_dry_mass * 1.6f, "%.2f Kg"))
     {
@@ -365,7 +365,7 @@ void NodeBeamUtils::DrawMassTab(ActorPtr actor)
     ImGui::PopID();
 
     ImGui::Separator();
-    ImGui::TextDisabled(_LC("NodeBeamUtils", "Calculated values:"));
+    ImGui::TextDisabled("%s", _LC("NodeBeamUtils", "Calculated values:"));
     ImGui::Text("%s: %f", _LC("NodeBeamUtils", "Total mass"), actor->ar_total_mass);
     ImGui::Text("%s: %d", _LC("NodeBeamUtils", "Total nodes"), actor->ar_num_nodes);
     ImGui::Text("%s: %d", _LC("NodeBeamUtils", "Loaded nodes"), actor->ar_masscount);

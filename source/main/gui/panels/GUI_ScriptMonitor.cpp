@@ -38,11 +38,11 @@ void ScriptMonitor::Draw()
     ImGui::SetColumnWidth(2, ImGui::GetFontSize() * 12.5f);
 
     // Header
-    ImGui::TextDisabled(_LC("ScriptMonitor", "ID"));
+    ImGui::TextDisabled("%s", _LC("ScriptMonitor", "ID"));
     ImGui::NextColumn();
-    ImGui::TextDisabled(_LC("ScriptMonitor", "File name"));
+    ImGui::TextDisabled("%s", _LC("ScriptMonitor", "File name"));
     ImGui::NextColumn();
-    ImGui::TextDisabled(_LC("ScriptMonitor", "Options"));
+    ImGui::TextDisabled("%s", _LC("ScriptMonitor", "Options"));
     
     this->DrawCommentedSeparator(_LC("ScriptMonitor", "Active"));
 

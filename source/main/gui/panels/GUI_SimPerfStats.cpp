@@ -48,7 +48,7 @@ void SimPerfStats::Draw()
 
     std::string title = fmt::format("FPS: {:5.1f}, Batch: {:5}, Tri: {:6}", stats.lastFPS, stats.batchCount, stats.triangleCount);
     ImGui::SetCursorPosX((ImGui::GetWindowSize().x - ImGui::CalcTextSize(title.c_str()).x) * 0.5f);
-    ImGui::Text(title.c_str());
+    ImGui::Text("%s", title.c_str());
 
     ImGui::Separator();
 

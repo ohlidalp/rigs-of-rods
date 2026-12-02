@@ -134,7 +134,7 @@ void GameSettings::DrawRenderSystemSettings()
         ImGui::SetCursorPos(box_pos);
         ImGui::PushStyleColor(ImGuiCol_FrameBg, ImVec4(0.8f, 0.7f, 0.1f, 1.f));
         ImGui::BeginChildFrame(ImGuiID(123), box_size);
-        ImGui::TextColored(ImVec4(0.1f, 0.1f, 0.1f, 1.f), text.c_str());
+        ImGui::TextColored(ImVec4(0.1f, 0.1f, 0.1f, 1.f), "%s", text.c_str());
         ImGui::EndChildFrame();
         ImGui::PopStyleColor(); // FrameBg
     }

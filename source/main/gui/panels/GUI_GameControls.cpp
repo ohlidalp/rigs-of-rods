@@ -68,7 +68,7 @@ void GameControls::Draw()
             ImGui::TextColored(GRAY_HINT_TEXT, "%s", App::GetInputEngine()->eventIDToDescription(m_active_event).c_str());
             // Keys preview
             ImGui::NewLine();
-            ImGui::Text(keys_pressed.c_str());
+            ImGui::Text("%s", keys_pressed.c_str());
             // EXPL checkbox + tooltip
             ImGui::NewLine();
             ImGui::Checkbox(_LC("GameControls", "EXPL"), &m_interactive_keybinding_expl);

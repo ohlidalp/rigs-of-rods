@@ -1344,13 +1344,13 @@ void RepositorySelector::DrawResourceViewRightColumn()
     ImGui::TextColored(theme.value_blue_text_color, "%d", selected_item.view_count);
 
     // Right side, next line
-    ImGui::TextDisabled(_LC("RepositorySelector", "Date Added:"));
+    ImGui::TextDisabled("%s", _LC("RepositorySelector", "Date Added:"));
     ImGui::SameLine();
     time_t a = (const time_t)selected_item.resource_date;
     ImGui::TextColored(theme.value_blue_text_color, "%s", asctime(gmtime(&a)));
 
     // Right side, next line
-    ImGui::TextDisabled(_LC("RepositorySelector", "Last Update:"));
+    ImGui::TextDisabled("%s", _LC("RepositorySelector", "Last Update:"));
     ImGui::SameLine();
     time_t b = (const time_t)selected_item.last_update;
     ImGui::TextColored(theme.value_blue_text_color, "%s", asctime(gmtime(&b)));
@@ -1701,7 +1701,7 @@ class RoR::GUI::BBCodeDrawingContext
                 {
                     std::stringstream ss;
                     ss << element->getParameters();
-                    ImGui::TextDisabled(ss.str().c_str());
+                    ImGui::TextDisabled("%s", ss.str().c_str());
                 }
         */
     }

@@ -822,7 +822,7 @@ void TopMenubar::Draw(float dt)
 
             ImGui::PushItemWidth(ImGui::GetFontSize() * 7.8125f); // Width includes [+/-] buttons
             ImGui::Separator();
-            ImGui::TextColored(GRAY_HINT_TEXT, _LC("TopMenubar", "Visual options:"));
+            ImGui::TextColored(GRAY_HINT_TEXT, "%s", _LC("TopMenubar", "Visual options:"));
             DrawGIntSlider(App::gfx_polygon_mode, _LC("TopMenubar", "Polygon mode"), 1, 3);
             if (ImGui::IsItemHovered())
             {
@@ -1427,7 +1427,7 @@ void TopMenubar::Draw(float dt)
                         {
                             ImGui::BeginTooltip();
                             std::string w = "x:" + std::to_string(ai_waypoints[i].position.x) + " y:" + std::to_string(ai_waypoints[i].position.y) + " z:" + std::to_string(ai_waypoints[i].position.z);
-                            ImGui::Text(w.c_str());
+                            ImGui::Text("%s", w.c_str());
                             ImGui::EndTooltip();
                         }
                         ImGui::SameLine();
@@ -1441,10 +1441,10 @@ void TopMenubar::Draw(float dt)
                         if (ImGui::IsItemHovered())
                         {
                             ImGui::BeginTooltip();
-                            ImGui::Text(_LC("TopMenubar", "Set waypoint speed in km/h for land vehicles"));
+                            ImGui::Text("%s", _LC("TopMenubar", "Set waypoint speed in km/h for land vehicles"));
                             ImGui::Separator();
-                            ImGui::Text(_LC("TopMenubar", "Value -1: Ignore, vehicle will use default speed"));
-                            ImGui::Text(_LC("TopMenubar", "Value >= 5: Override default speed"));
+                            ImGui::Text("%s", _LC("TopMenubar", "Value -1: Ignore, vehicle will use default speed"));
+                            ImGui::Text("%s", _LC("TopMenubar", "Value >= 5: Override default speed"));
                             ImGui::EndTooltip();
                         }
                         ImGui::PopID();
@@ -1483,7 +1483,7 @@ void TopMenubar::Draw(float dt)
                 TuneupDefPtr& tuneup_def = tuning_actor->getWorkingTuneupDef();
 
                 // SAVED TUNEUPS
-                ImGui::TextDisabled(fmt::format(_LC("Tuning", "Saved tuneups ({})"), tuning_saves.cqy_results.size()).c_str());
+                ImGui::TextDisabled("%s", fmt::format(_LC("Tuning", "Saved tuneups ({})"), tuning_saves.cqy_results.size()).c_str());
                 for (CacheQueryResult& tuneup_result: tuning_saves.cqy_results)
                 {
                     ImGui::PushID(tuneup_result.cqr_entry->fname.c_str());
@@ -1529,7 +1529,7 @@ void TopMenubar::Draw(float dt)
                 // WORKING TUNEUP
                 ImGui::Separator();
                 ImGui::AlignTextToFramePadding();
-                ImGui::TextDisabled(_LC("Tuning", "Working tuneup"));
+                ImGui::TextDisabled("%s", _LC("Tuning", "Working tuneup"));
                 if (tuning_savebox_visible)
                 {
                     ImGui::InputText(_LC("Tuning", "Name"), tuning_savebox_buf.GetBuffer(), tuning_savebox_buf.GetCapacity());
@@ -2022,9 +2022,9 @@ void TopMenubar::Draw(float dt)
                             ImGui::SameLine();
                             switch (vcam.vcam_role)
                             {
-                            case VCAM_ROLE_MIRROR_PROP_LEFT: ImGui::TextDisabled(_LC("Tuning", "(Mirror prop - Left)")); break;
-                            case VCAM_ROLE_MIRROR_PROP_RIGHT: ImGui::TextDisabled(_LC("Tuning", "(Mirror prop - Right)")); break;
-                            default: ImGui::TextDisabled(_LC("Tuning", "(Videocamera)")); break;
+                            case VCAM_ROLE_MIRROR_PROP_LEFT: ImGui::TextDisabled("%s", _LC("Tuning", "(Mirror prop - Left)")); break;
+                            case VCAM_ROLE_MIRROR_PROP_RIGHT: ImGui::TextDisabled("%s", _LC("Tuning", "(Mirror prop - Right)")); break;
+                            default: ImGui::TextDisabled("%s", _LC("Tuning", "(Videocamera)")); break;
                             }
                         }
 
@@ -2262,12 +2262,12 @@ void TopMenubar::DrawActorListSinglePlayer()
 
 void DrawRepairBoxEvent(events ev, std::string const& desc)
 {
-    ImDrawEventHighlighted(ev); ImGui::SameLine(); ImGui::TextDisabled(desc.c_str()); ImGui::NextColumn();
+    ImDrawEventHighlighted(ev); ImGui::SameLine(); ImGui::TextDisabled("%s", desc.c_str()); ImGui::NextColumn();
 }
 
 void DrawRepairBoxModkey(OIS::KeyCode modkey, std::string const& desc)
 {
-    ImDrawModifierKeyHighlighted(modkey); ImGui::SameLine(); ImGui::TextDisabled(desc.c_str()); ImGui::NextColumn();
+    ImDrawModifierKeyHighlighted(modkey); ImGui::SameLine(); ImGui::TextDisabled("%s", desc.c_str()); ImGui::NextColumn();
 }
 
 void TopMenubar::DrawSpecialStateBox(float top_offset)
@@ -2440,7 +2440,7 @@ void TopMenubar::DrawSpecialStateBox(float top_offset)
             else if (m_state_box == StateBox::STATEBOX_RACE)
             {
                 ImGui::SameLine();
-                ImGui::Text(special_text_b.c_str());
+                ImGui::Text("%s", special_text_b.c_str());
                 ImGui::SetCursorPosX((ImGui::GetWindowSize().x / 2) - (ImGui::CalcTextSize(special_text_c.c_str()).x / 2));
                 ImGui::TextColored(special_color_c,"%s", special_text_c.c_str());
 
@@ -2450,7 +2450,7 @@ void TopMenubar::DrawSpecialStateBox(float top_offset)
 
                 if (!special_text_d.empty())
                 {
-                    ImGui::TextDisabled(text);
+                    ImGui::TextDisabled("%s", text);
                 }
             }
             else if (m_state_box == StateBox::STATEBOX_LIVE_REPAIR || m_state_box == StateBox::STATEBOX_QUICK_REPAIR)

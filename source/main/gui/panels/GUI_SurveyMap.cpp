@@ -388,7 +388,7 @@ void SurveyMap::Draw()
     {
         text = "Drag to adjust this waypoint";
     }
-    ImGui::Text(text);
+    ImGui::Text("%s", text);
 
     ImGui::SameLine();
     ImGui::SetCursorPosY(orig_y);
@@ -397,7 +397,7 @@ void SurveyMap::Draw()
     ImGui::SetCursorPosY(ImGui::GetCursorPosY() + ImGui::GetStyle().ItemSpacing.y);
 
     text = "Set AI waypoint";
-    ImGui::Text(text);
+    ImGui::Text("%s", text);
 
     ImGui::SameLine();
     ImGui::SetCursorPosY(orig_y);
@@ -410,7 +410,7 @@ void SurveyMap::Draw()
     {
         text = "Remove this waypoint";
     }
-    ImGui::Text(text);
+    ImGui::Text("%s", text);
 
     ImGui::SameLine();
     ImGui::SetCursorPosY(orig_y);
@@ -419,7 +419,7 @@ void SurveyMap::Draw()
     ImGui::SetCursorPosY(ImGui::GetCursorPosY() + ImGui::GetStyle().ItemSpacing.y);
 
     text = "Zoom mini map";
-    ImGui::Text(text);
+    ImGui::Text("%s", text);
 
     mWindowMouseHovered = ImGui::IsWindowHovered(ImGuiHoveredFlags_RootAndChildWindows);
 
