@@ -126,7 +126,7 @@ string arg5ex, string arg6ex, string arg7ex, string arg8ex)
         if (tabID == -1)
         {
             // Tab not found - load it!
-            editorWindow.addTab(sectionName, game.loadTextResourceAsString(sectionName, RGN_SCRIPTS));
+            editorWindow.addTabForErrors(sectionName);
             tabID = int(editorWindow.tabs.length() - 1);
         }
         editorWindow.tabs[tabID].onEventAngelScriptMsg(
@@ -711,6 +711,35 @@ class ScriptEditorWindow
         {'filename', fnameBuf},
         {'compressedSize',FILEINFO_COMPRESSEDSIZE_UNKNOWN}
         } );
+    }
+    
+    // helper for `eventCallbackEx()`, handling script exception
+    void addTabForErrors(string sectionName)
+    {
+        // We know the filename but not the RG - determine it.
+        // If not found, create dummy tab just to avoid repeated lookups.
+        // --------------------------------------------------------------
+        
+        array<string> checkRGs = {RGN_USER_SCRIPTS, RGN_GAME_SCRIPTS};
+        string foundRG;
+        for (uint i=0; i<checkRGs.length(); i++)
+        {
+            array<dictionary>@ fileinfos = game.findResourceFileInfo(checkRGs[i], sectionName);
+            if (fileinfos !is null && fileinfos.length() > 0)
+            {
+                foundRG = checkRGs[i];
+                break;
+            }
+        }
+        
+        if (foundRG != "")
+        {
+            this.addTab(sectionName, game.loadTextResourceAsString(sectionName, foundRG));
+        }
+        else
+        {
+            this.addTab(sectionName, "*** (Could not load '"+sectionName+"') ***");
+        }
     }
 }
 
